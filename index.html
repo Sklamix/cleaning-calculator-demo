@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cleaning estimate | Demo</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;background:#f4f7f5;color:#152b25;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{max-width:1060px;margin:0 auto;padding:42px 28px 24px} .brand{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dbe6df;padding-bottom:20px}
+    .logo{font-weight:800;letter-spacing:-.03em;font-size:20px}.badge{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#486c5b;font-weight:700}
+    .hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:62px 0 48px}
+    .eyebrow{color:#32785a;font-size:12px;letter-spacing:.12em;font-weight:800;text-transform:uppercase}
+    h1{font-size:clamp(38px,5vw,62px);line-height:1.03;letter-spacing:-.05em;margin:16px 0} .intro{color:#5a6f64;font-size:17px;line-height:1.6;max-width:420px}
+    .features{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.chip{background:#e4efe8;color:#37654d;padding:8px 12px;border-radius:40px;font-size:12px;font-weight:700}
+    .card{background:white;border:1px solid #dbe6df;border-radius:24px;padding:30px;box-shadow:0 16px 50px #1d503010}
+    .card h2{margin:0 0 6px;font-size:22px;letter-spacing:-.03em}.sub{margin:0 0 24px;color:#718378;font-size:13px}
+    .field{margin-bottom:16px} label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+    input,select{width:100%;border:1px solid #cbdcd1;border-radius:10px;padding:12px 14px;background:#fff;color:#193327;font:inherit;font-size:15px}
+    input:focus,select:focus{outline:3px solid #b5e1c4;border-color:#2e8057}.result{border-radius:15px;background:#e9f5ed;padding:20px;margin-top:22px}
+    .result-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.result-label{font-size:12px;text-transform:uppercase;letter-spacing:.07em;font-weight:800;color:#486c5b}
+    output{font-size:36px;font-weight:800;letter-spacing:-.04em;color:#195e3b}.detail{font-size:12px;color:#547264;margin:7px 0 0;line-height:1.5}
+    .note{font-size:12px;color:#738479;line-height:1.5;margin:16px 0 0}.footer{border-top:1px solid #dbe6df;padding:18px 0;color:#738479;font-size:12px}
+    @media(max-width:720px){.wrap{padding:24px 18px}.hero{grid-template-columns:1fr;gap:24px;padding:34px 0}.card{padding:22px}.brand{gap:12px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand"><div class="logo">Clear<span style="color:#2d8a5a">Space</span></div><div class="badge">Interactive demo · illustrative pricing</div></div>
+    <div class="hero">
+      <section><div class="eyebrow">For cleaning services</div><h1>A clear estimate,<br>in seconds.</h1>
+        <p class="intro">See how a simple calculator can turn a few choices into an instant estimate for your customers.</p>
+        <div class="features"><span class="chip">Live total</span><span class="chip">Responsive layout</span><span class="chip">Custom pricing rules</span></div>
+      </section>
+      <section class="card" aria-labelledby="estimate-title">
+        <h2 id="estimate-title">Cleaning estimate</h2><p class="sub">Adjust the details to see the total change.</p>
+        <div class="field"><label for="area">Home size (m²)</label><input id="area" type="number" min="10" max="1000" step="1" value="80" aria-describedby="area-help"><div id="area-help" class="note">Enter a whole number from 10 to 1,000.</div></div>
+        <div class="field"><label for="service">Service</label><select id="service"><option value="1">Standard clean</option><option value="1.5">Deep clean</option></select></div>
+        <div class="field"><label for="frequency">Frequency</label><select id="frequency"><option value="1">One-time</option><option value="0.9">Every two weeks</option><option value="0.85">Weekly</option></select></div>
+        <div class="result" aria-live="polite"><div class="result-top"><span class="result-label">Estimated total</span><output id="total">—</output></div><p class="detail" id="detail"></p></div>
+        <p class="note">Demo only. Rates are illustrative, not an actual quote or booking.</p>
+      </section>
+    </div>
+    <div class="footer">Sample calculator · no data is collected or sent</div>
+  </main>
+  <script>
+    const area = document.getElementById('area');
+    const service = document.getElementById('service');
+    const frequency = document.getElementById('frequency');
+    const total = document.getElementById('total');
+    const detail = document.getElementById('detail');
+    function update() {
+      const size = Number(area.value);
+      if (!area.value || !Number.isInteger(size) || size < 10 || size > 1000) {
+        total.textContent = '—';
+        detail.textContent = 'Enter a whole number between 10 and 1,000 m².';
+        return;
+      }
+      const price = size * 1.5 * Number(service.value) * Number(frequency.value);
+      total.textContent = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'}).format(price);
+      detail.textContent = 'Based on $1.50 per m², adjusted for service and frequency.';
+    }
+    [area, service, frequency].forEach(field => field.addEventListener('input', update));
+    update();
+  </script>
+</body>
+</html>
